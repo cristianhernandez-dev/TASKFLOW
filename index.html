@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow - Gestor de Tareas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1 class="header__title">TaskFlow</h1>
+        <p class="header__subtitle">Aplicación de gestión de tareas (POO + DOM + Async + APIs)</p>
+      </header>
+
+      <section class="panel">
+        <form id="taskForm" class="form" autocomplete="off">
+          <div class="form__row">
+            <label class="form__label" for="taskDesc">Descripción</label>
+            <input
+              id="taskDesc"
+              class="form__input"
+              type="text"
+              placeholder="Ej: Enviar informe a las 18:00"
+              required
+              minlength="3"
+            />
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="taskDeadline">Fecha límite (opcional)</label>
+            <input id="taskDeadline" class="form__input" type="datetime-local" />
+          </div>
+
+          <div class="form__actions">
+            <button id="addBtn" class="btn btn--primary" type="submit">Agregar</button>
+            <button id="syncBtn" class="btn" type="button" title="Trae tareas desde API externa">
+              Importar (API)
+            </button>
+            <button id="clearBtn" class="btn btn--danger" type="button" title="Borra todas las tareas locales">
+              Limpiar todo
+            </button>
+          </div>
+
+          <p id="helperText" class="helper" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="toolbar__left">
+            <input
+              id="searchInput"
+              class="form__input"
+              type="text"
+              placeholder="Buscar tareas (keyup)…"
+            />
+          </div>
+
+          <div class="toolbar__right">
+            <select id="filterSelect" class="form__input">
+              <option value="todas">Todas</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="completada">Completadas</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="taskList" class="list" aria-label="Lista de tareas"></ul>
+        <p id="emptyState" class="empty">No hay tareas aún. Agrega la primera 👇</p>
+      </section>
+
+      <footer class="footer">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,263 @@
+/* Decisión: CSS simple, limpio y responsivo sin frameworks */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --text: #e8ecff;
+  --muted: #a9b2d6;
+  --border: #263056;
+  --ok: #2bd576;
+  --warn: #ffcc66;
+  --danger: #ff5c7a;
+  --primary: #5b8cff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1000px 600px at 30% 10%, #16214a 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: rgba(18, 26, 51, 0.72);
+  border-radius: 14px;
+}
+
+.header__title {
+  margin: 0 0 4px;
+  letter-spacing: 0.3px;
+}
+
+.header__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: rgba(18, 26, 51, 0.72);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.form__input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.6);
+  color: var(--text);
+  outline: none;
+}
+
+.form__input:focus {
+  border-color: rgba(91, 140, 255, 0.8);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.55);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.05s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  border-color: rgba(91, 140, 255, 0.65);
+  background: rgba(91, 140, 255, 0.15);
+}
+
+.btn--danger {
+  border-color: rgba(255, 92, 122, 0.55);
+  background: rgba(255, 92, 122, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.helper {
+  margin: 0;
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.toolbar__left,
+.toolbar__right {
+  flex: 1;
+}
+
+.toolbar__right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.task {
+  border: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.55);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  transition: border-color 0.2s ease, transform 0.06s ease;
+}
+
+.task--hover {
+  border-color: rgba(91, 140, 255, 0.55);
+}
+
+.task__left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.task__title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.task__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.badge--ok {
+  border-color: rgba(43, 213, 118, 0.5);
+  color: var(--ok);
+}
+
+.badge--warn {
+  border-color: rgba(255, 204, 102, 0.5);
+  color: var(--warn);
+}
+
+.badge--danger {
+  border-color: rgba(255, 92, 122, 0.5);
+  color: var(--danger);
+}
+
+.task__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.task__actions .btn {
+  width: 100%;
+}
+
+.toast {
+  margin-top: 10px;
+  min-height: 20px;
+  color: var(--muted);
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .task {
+    flex-direction: column;
+  }
+  .task__actions {
+    width: 100%;
+    min-width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .task__actions .btn {
+    width: auto;
+    flex: 1;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar__right {
+    justify-content: stretch;
+  }
+}
